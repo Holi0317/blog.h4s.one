@@ -11,20 +11,21 @@ jobs:
     runs-on: "ubuntu-latest"
 
     steps:
-      - uses: "actions/checkout@v4"
-      - name: "Setup pnpm"
-        uses: "pnpm/action-setup@v4.0.0"
-      - name: "Use Node.js"
-        uses: "actions/setup-node@v4"
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.7.0
+      - name: Resolve pnpm store path
+        run: echo "PNPM_STORE=$(pnpm store path)" >> "$GITHUB_ENV"
+      - uses: actions/cache@v6.1.0
         with:
-          node-version-file: ".node-version"
-          cache: "pnpm"
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-${{ runner.os }}-
 
       - name: "Install node dependencies"
         run: "pnpm install --frozen-lockfile"
 
       - name: "Cache eslint"
-        uses: "actions/cache@v4"
+        uses: actions/cache@v6.1.0
         with:
           path: ".eslintcache"
           key: "${{ runner.os }}-eslint"

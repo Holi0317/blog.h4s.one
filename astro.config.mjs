@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
-import UnoCSS from "unocss/astro";
+import UnoCSS from "@unocss/astro";
+import { unified } from "@astrojs/markdown-remark";
 import remarkEmoji from "remark-gemoji";
 import rehypeSlug from "rehype-slug-custom-id";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -17,13 +18,15 @@ export default defineConfig({
     port: DEV_PORT,
   },
 
+  // v7 defaults to the Sätteri markdown processor, which does not support
+  // remark/rehype plugins. Stay on the unified pipeline for now.
   markdown: {
+    processor: unified(),
     shikiConfig: {
       theme: "one-dark-pro",
     },
 
     remarkPlugins: [remarkEmoji],
-
     rehypePlugins: [
       [
         rehypeSlug,
@@ -46,6 +49,9 @@ export default defineConfig({
       ],
     ],
   },
+  // Keep HTML-aware whitespace compression. v7's new default ("jsx")
+  // strips spaces between inline elements.
+  compressHTML: true,
 
   integrations: [mdx(), UnoCSS()],
 });

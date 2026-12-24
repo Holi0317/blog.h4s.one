@@ -483,9 +483,9 @@ used to when working with standard HTML. Using CSS will not work.
 
 <details>
   <summary>One more quick hack? 🎭</summary>
-  
-  → Easy  
-  → And simple
+
+→ Easy  
+→ And simple
 </details>
 
 ---

@@ -16,12 +16,10 @@ const { class: className } = Astro.props;
 ---
 
 <div class:list={["h-auto w-[10px] flex flex-col", className]}>
-  {
-    colors.map((color) => (
-      <div class="h-auto flex-grow" style={`background: ${color}`}>
-        {" "}
-      </div>
-    ))
-  }
+  {colors.map((color) => (
+    <div class="h-auto flex-grow" style={`background: ${color}`}>
+      {" "}
+    </div>
+  ))}
   <div></div>
 </div>

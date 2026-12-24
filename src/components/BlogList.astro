@@ -18,12 +18,10 @@ const blogs = Astro.props.blogs
 ---
 
 <div class="flex flex-col gap-3">
-  {
-    blogs.map((entry) => (
-      <BlogSnippet
-        class="border-primary-200 border-0 border-b-1 border-dotted py-3 last:border-b-0"
-        blog={entry}
-      />
-    ))
-  }
+  {blogs.map((entry) => (
+    <BlogSnippet
+      class="border-primary-200 border-0 border-b-1 border-dotted py-3 last:border-b-0"
+      blog={entry}
+    />
+  ))}
 </div>

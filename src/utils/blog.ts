@@ -8,5 +8,5 @@ export function blogPubDate(blog: CollectionEntry<"blog">) {
 }
 
 export function urlForBlog(blog: CollectionEntry<"blog">) {
-  return `/blog/${blogPubDate(blog).year}/${blog.slug}`;
+  return `/blog/${blogPubDate(blog).year}/${blog.id}`;
 }
