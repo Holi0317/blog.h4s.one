@@ -1,0 +1,60 @@
+---
+title: "Setting up Git Worktree"
+pubDate: "2026-12-24"
+---
+
+Git Worktree grew from a niche feature to pretty well know in the age of AI.
+This is just my notes on how to set it up properly.
+
+## Goal
+
+```
+my-repo
+├── .git <-- All the .git database and stuff
+├── main <-- Worktree for main branch
+│   ├── .git <-- A file points back to ../.git
+│   └── stuff
+└── feature1 <-- Another checkout
+```
+
+## Setting up a new repo
+
+```nu
+# Create dir before cloning
+mkdir hello-world
+cd hello-world
+
+git clone --bare https://github.com/octocat/hello-worId.git .git
+# Setup fetchspec properly
+git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+# Setup ghcli
+gh repo set-default
+
+# Add our first worktree
+git worktree add main main
+```
+
+## Converting existing checkout to a worktree setup
+
+```bash
+cd my-repo
+
+# Uncommitted change won't survive. Commit them or stash them up
+git commit -a -m 'wip'
+
+git checkout main
+
+cd ..
+mv my-repo my-repo.old
+mkdir my-repo
+
+cp -r my-repo.old/.git my-repo/.git
+cd my-repo
+
+git config --bool core.bare true
+
+git worktree add main main
+
+# Go to my-repo.old. `git status --ignored` and copy ignored files over
+# Once the new worktree is working, delete my-repo.old
+```
