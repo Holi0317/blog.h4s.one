@@ -28,7 +28,6 @@
     "@unocss/preset-wind": "^66.15.0",
     "@unocss/reset": "^66.15.0",
     "astro": "^5.2.5",
-    "hastscript": "^9.0.0",
     "luxon": "^3.5.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0",
