@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog-h4s-one",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "assets": {
+    "directory": "./dist",
+  },
+}
