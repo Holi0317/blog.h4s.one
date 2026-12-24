@@ -15,8 +15,9 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.0.8",
-    "@astrojs/rss": "^4.0.11",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/comfortaa": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@iconify-json/devicon": "^1.2.95",
@@ -27,7 +28,7 @@
     "@unocss/preset-icons": "^66.15.0",
     "@unocss/preset-wind": "^66.15.0",
     "@unocss/reset": "^66.15.0",
-    "astro": "^5.2.5",
+    "astro": "^7.5.3",
     "luxon": "^3.5.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0",
@@ -35,7 +36,7 @@
     "rehype-slug-custom-id": "^2.0.0",
     "remark-gemoji": "^8.0.0",
     "remark-heading-id": "^1.0.1",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "unocss": "^66.15.0"
   },
   "devDependencies": {
