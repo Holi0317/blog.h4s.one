@@ -1,5 +1,6 @@
 // @ts-check
 
+import { defineConfig, globalIgnores } from "eslint/config";
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import unocss from "@unocss/eslint-config/flat";
@@ -7,24 +8,21 @@ import eslintPluginAstro from "eslint-plugin-astro";
 import eslintConfigPrettier from "eslint-config-prettier";
 import stylistic from "@stylistic/eslint-plugin";
 
-export default tseslint.config(
-  {
-    ignores: [
-      // build output
-      "dist/",
-      // generated types
-      ".astro/",
+export default defineConfig(
+  globalIgnores([
+    // build output
+    "dist/",
+    // generated types
+    ".astro/",
 
-      ".idea/",
-      "node_modules/",
+    ".idea/",
+    "node_modules/",
 
-      ".DS_Store",
-      "*.log",
-    ],
-  },
+    ".DS_Store",
+    "*.log",
+  ]),
   eslint.configs.recommended,
   tseslint.configs.recommended,
-  // @ts-expect-error Incorrect typing from unocss
   unocss,
   ...eslintPluginAstro.configs.recommended,
   eslintConfigPrettier,
