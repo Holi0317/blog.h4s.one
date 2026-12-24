@@ -25,19 +25,19 @@ const links = [
 
   <p>I'm Hollis, a Software Engineer and DevOps Engineer.</p>
 
-  <p>Here is my <a href="/blog">blog</a> for storing my random thoughts.</p>
+  <p>
+    Here is my <a href="/blog">blog</a> for storing my random thoughts.
+  </p>
 
   <p>Find me on</p>
 
   <p class="flex gap-2">
-    {
-      links.map((link) => (
-        <a href={link.href} target="_blank" rel="noreferrer noopener">
-          <span class:list={["mr-1", link.icon]} />
-          {link.name}
-        </a>
-      ))
-    }
+    {links.map((link) => (
+      <a href={link.href} target="_blank" rel="noreferrer noopener">
+        <span class:list={["mr-1", link.icon]} />
+        {link.name}
+      </a>
+    ))}
   </p>
 
   <p>And here is my cat</p>

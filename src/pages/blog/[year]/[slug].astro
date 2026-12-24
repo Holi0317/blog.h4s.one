@@ -44,20 +44,18 @@ const discussUrl =
   </article>
 
   <ul class="my-6 flex list-none gap-3 p-0">
-    {
-      discussUrl == null ? null : (
-        <li>
-          <a
-            href={discussUrl.toString()}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            <span class="i-fa6-solid:comments" />
-            Discuss
-          </a>
-        </li>
-      )
-    }
+    {discussUrl == null ? null : (
+      <li>
+        <a
+          href={discussUrl.toString()}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          <span class="i-fa6-solid:comments" />
+          Discuss
+        </a>
+      </li>
+    )}
 
     <li>
       <a href={githubUrl.toString()} target="_blank" rel="noreferrer noopener">
