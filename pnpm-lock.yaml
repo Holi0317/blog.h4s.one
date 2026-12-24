@@ -23,9 +23,6 @@ importers:
       '@iconify-json/devicon':
         specifier: ^1.2.95
         version: 1.2.95
-      '@iconify-json/emojione':
-        specifier: ^1.2.3
-        version: 1.2.3
       '@iconify-json/fa6-brands':
         specifier: ^1.2.6
         version: 1.2.6
@@ -898,9 +895,6 @@ packages:
 
   '@iconify-json/devicon@1.2.95':
     resolution: {integrity: sha512-W7mfYEkOCFc6NTJ1FbnBgZGSkpZc7O+JM8QSNgql+KCXj4gZ06Qzbi1qEusYAv0i/ZgtEcyAM+bLbEvdKtHMGg==}
-
-  '@iconify-json/emojione@1.2.3':
-    resolution: {integrity: sha512-T9+T3HIbJNLKKsmxYKlaYhvnHYkz/HNYTV7SHCXVZPfeUi4FqskY70YeN8yYAZT8cCv7w5vJxS4Q1m8zb9CMMg==}
 
   '@iconify-json/fa6-brands@1.2.6':
     resolution: {integrity: sha512-twL3X4KWcxAhbc1vz/mIDsVr+CAItk1/EIfxKUVQtpv6O4eydk5KNYqTZWdvJNHGInUgd6vKg21aWfVgb5DXEg==}
@@ -4411,10 +4405,6 @@ snapshots:
   '@humanwhocodes/retry@0.4.3': {}
 
   '@iconify-json/devicon@1.2.95':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/emojione@1.2.3':
     dependencies:
       '@iconify/types': 2.0.0
 
