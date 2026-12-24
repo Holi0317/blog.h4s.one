@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
-import UnoCSS from "unocss/astro";
+import UnoCSS from "@unocss/astro";
 import remarkEmoji from "remark-gemoji";
 import rehypeSlug from "rehype-slug-custom-id";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
