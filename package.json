@@ -9,10 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint --cache .",
-    "fmt": "prettier --cache --write . --plugin=prettier-plugin-astro",
-    "typecheck": "astro check",
-    "prepare": "husky"
+    "lint": "eslint .",
+    "fmt": "prettier --cache --write .",
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
@@ -47,17 +46,11 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "satteri": "^0.11.7",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "wrangler": "^4.177.0"
-  },
-  "lint-staged": {
-    "*.{js,ts,jsx,tsx,astro,vue}": "eslint --fix",
-    "*": "prettier --cache --ignore-unknown --write --plugin=prettier-plugin-astro"
   }
 }
