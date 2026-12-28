@@ -1,0 +1,34 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["eslint"] = (Builtins.eslint) {
+    glob = "*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,astro,vue}"
+    batch = false
+    prefix = List("pnpm", "exec")
+  }
+  ["prettier"] = (Builtins.prettier) {
+    glob = "*"
+    batch = false
+    prefix = List("pnpm", "exec")
+    check {
+      command { argv = List("prettier", "--ignore-unknown", "--check", "{{files}}") }
+    }
+    check_list_files {
+      command { argv = List("prettier", "--ignore-unknown", "--list-different", "{{files}}") }
+    }
+    fix {
+      command { argv = List("prettier", "--ignore-unknown", "--write", "{{files}}") }
+    }
+  }
+}
+
+hooks {
+  ["check"] {
+    steps {
+      ["astro"] {
+        check = "pnpm run typecheck"
+      }
+    }
+  }
+}

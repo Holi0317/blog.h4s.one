@@ -44,6 +44,15 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Git hooks
+
+After installing the mise tools and running `mise exec -- pnpm install`, run
+`mise exec -- hk install --mise` to enable pre-commit hooks. If an existing
+clone still has `core.hooksPath` set to `.husky/_`, remove that local setting
+with `git config --local --unset core.hooksPath` first.
+
+Run `mise exec -- hk check --all` to run the same checks as CI.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into
